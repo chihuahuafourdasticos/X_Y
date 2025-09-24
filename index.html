@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerador de Coordenadas XY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="wrap">
+    <h1>Gerador de coordenadas XY</h1>
+    <p class="sub">Mapeie pontos entre resoluções com modos proporcional e uniform_center</p>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card">
+      <h2>Entrada</h2>
+      <form id="form" class="form">
+        <div class="group">
+          <label>Resolução original</label>
+          <div class="row">
+            <div class="field">
+              <span>Largura (w1)</span>
+              <input type="number" id="w1" min="1" value="1080" required>
+            </div>
+            <div class="field">
+              <span>Altura (h1)</span>
+              <input type="number" id="h1" min="1" value="1920" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <label>Ponto original</label>
+          <div class="row">
+            <div class="field">
+              <span>X (x1)</span>
+              <input type="number" id="x1" min="0" value="540" required>
+            </div>
+            <div class="field">
+              <span>Y (y1)</span>
+              <input type="number" id="y1" min="0" value="960" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <label>Resolução destino</label>
+          <div class="row">
+            <div class="field">
+              <span>Largura (w2)</span>
+              <input type="number" id="w2" min="1" value="1440" required>
+            </div>
+            <div class="field">
+              <span>Altura (h2)</span>
+              <input type="number" id="h2" min="1" value="3040" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="field full">
+            <span>Modo</span>
+            <select id="mode">
+              <option value="proportional" selected>proportional</option>
+              <option value="uniform_center">uniform_center</option>
+            </select>
+          </label>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Pré-visualização</h2>
+      <div class="preview">
+        <div class="panel">
+          <div class="panel-head">
+            <strong>Original</strong>
+            <small id="meta-src">1080 × 1920</small>
+          </div>
+          <canvas id="canvas-src" width="270" height="480" aria-label="Canvas origem"></canvas>
+          <small>Clique para definir x1,y1</small>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <strong>Destino</strong>
+            <small id="meta-dst">1440 × 3040</small>
+          </div>
+          <canvas id="canvas-dst" width="270" height="480" aria-label="Canvas destino"></canvas>
+          <small>Mostra o ponto mapeado</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Resultado</h2>
+      <div class="output">
+        <div class="pair">
+          <span>Coordenada destino</span>
+          <code id="coord">(—, —)</code>
+        </div>
+        <div class="pair">
+          <span>Comando ADB</span>
+          <code id="adb">adb shell input tap — —</code>
+          <button id="copy" class="btn">Copiar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <small>Dica: no modo uniform_center, a imagem é escalada uniformemente e centralizada, preservando o aspecto.</small>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
+
